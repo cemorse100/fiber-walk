@@ -239,7 +239,7 @@ a {
 
 .intro {
   left: calc(109 * var(--u));
-  top: calc(438.97 * var(--u));
+  top: calc(660 * var(--u));
   width: calc(827.01 * var(--u));
   color: var(--forest);
   font-size: calc(35.85 * var(--u));
@@ -247,7 +247,7 @@ a {
 
 .tagline-group {
   left: calc(192.79 * var(--u));
-  top: calc(581.4 * var(--u));
+  top: calc(438.97 * var(--u));
   width: calc(654.37 * var(--u));
   display: flex;
   flex-direction: column;
@@ -448,12 +448,14 @@ a {
   transform: translateY(2px);
 }
 
-.hoop {
+.footer-logo {
   left: calc(1138.62 * var(--u));
-  top: 0;
+  top: calc(150 * var(--u));
   width: calc(647.09 * var(--u));
-  height: calc(708.07 * var(--u));
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 960 / 545;
+  background: var(--cream); /* the logo is designed for a light background */
+  border-radius: calc(24 * var(--u));
 }
 
 .credits {
@@ -536,6 +538,110 @@ a {
   position: static;
   margin-top: calc(24 * var(--u));
   font-size: calc(32 * var(--u));
+}
+
+/* ---------- Sponsors & donors page ---------- */
+
+.support {
+  padding: calc(300 * var(--u)) calc(134.29 * var(--u)) 0;
+  color: var(--navy);
+}
+.support-title {
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(110 * var(--u));
+  line-height: 1;
+}
+.support-section {
+  margin-top: calc(110 * var(--u));
+}
+.support h2 {
+  font-weight: 800;
+  font-size: calc(36 * var(--u));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: normal;
+}
+.support h3 {
+  margin: calc(56 * var(--u)) 0 0;
+  font-weight: 800;
+  font-size: calc(30 * var(--u));
+  text-align: center;
+  line-height: normal;
+}
+.support-sub {
+  margin-top: calc(18 * var(--u));
+  max-width: calc(1100 * var(--u));
+  font-size: calc(32 * var(--u));
+  line-height: 1.4;
+  color: var(--forest);
+}
+.logo-row {
+  margin-top: calc(32 * var(--u));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 32px 64px;
+}
+.logo-row img {
+  width: auto;
+  max-width: 100%;
+  mix-blend-mode: multiply; /* the logo files have white backgrounds; this lets the cream page show through */
+}
+/* Same optical height; the Newton logo is a tall mark so it gets extra height */
+.logo-bank { height: 92px; }
+.logo-mcc  { height: 92px; }
+.logo-ncc  { height: 132px; }
+.benefactor {
+  margin-top: 20px;
+  text-align: center;
+  font-size: calc(40 * var(--u));
+  line-height: normal;
+}
+.sponsor-list {
+  max-width: calc(1500 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+.sponsor-list li {
+  padding: calc(18 * var(--u)) 0;
+  border-top: 1px solid rgba(13, 54, 66, 0.25);
+  font-size: calc(32 * var(--u));
+  line-height: 1.35;
+}
+.sponsor-list li:last-child {
+  border-bottom: 1px solid rgba(13, 54, 66, 0.25);
+}
+.sponsor-list .org {
+  font-weight: 800;
+}
+.sponsor-list .who::before {
+  content: "\2013\00a0";
+}
+
+/* Flower footer (sponsors & donors page) */
+.canvas--sub.canvas--flowers {
+  padding-bottom: 16px;
+}
+.flower-footer {
+  margin-top: calc(160 * var(--u));
+  padding: 0 calc(90 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flowers {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(36 * var(--u));
+}
+.flowers img {
+  height: calc(270 * var(--u));
+  width: auto;
+}
+.flower-logo {
+  width: calc(380 * var(--u));
+  height: auto;
 }
 
 /* ---------- Mobile / small tablet ---------- */
@@ -650,7 +756,7 @@ a {
     text-wrap: balance;
   }
   .intro {
-    order: 2;
+    order: 3;
     width: auto;
     max-width: 20.4em;
     margin: 18px auto 0;
@@ -658,7 +764,7 @@ a {
     line-height: 1.58;
   }
   .tagline-group {
-    order: 3;
+    order: 2;
     display: block;
     width: auto;
     margin-top: 18px;
@@ -819,11 +925,11 @@ a {
     font-size: clamp(48px, 15vw, 96px);
     line-height: 1;
   }
-  .hoop {
+  .footer-logo {
     order: 4;
     width: min(100%, 360px);
     height: auto;
-    aspect-ratio: 647.09 / 708.07;
+    aspect-ratio: 960 / 545;
     margin: 40px auto 0;
   }
   .credits {
@@ -850,6 +956,73 @@ a {
     width: auto;
     flex: 0 1 106px;
     min-width: 0;
+  }
+
+  /* Sponsors & donors */
+  .support {
+    padding: 56px 20px 0;
+    max-width: none;
+  }
+  .support-title {
+    font-size: clamp(44px, 13vw, 100px);
+  }
+  .support-section {
+    margin-top: 56px;
+  }
+  .support h2 {
+    font-size: 20px;
+  }
+  .support h3 {
+    margin-top: 36px;
+    font-size: 20px;
+  }
+  .support-sub {
+    font-size: clamp(17px, 4.6vw, 24px);
+  }
+  .logo-row {
+    gap: 28px 40px;
+  }
+  .logo-bank, .logo-mcc { height: 64px; }
+  .logo-ncc { height: 96px; }
+  .benefactor {
+    font-size: clamp(20px, 5.4vw, 28px);
+  }
+  .sponsor-list li {
+    padding: 14px 0;
+    font-size: clamp(17px, 4.6vw, 24px);
+  }
+  .sponsor-list .org,
+  .sponsor-list .who {
+    display: block;
+  }
+  .sponsor-list .who::before {
+    content: none;
+  }
+
+  .canvas--sub.canvas--flowers {
+    padding-bottom: 16px;
+  }
+  .flower-footer {
+    margin-top: 56px;
+    padding: 0 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 0;
+  }
+  .flower-logo {
+    order: -1;
+    flex: 0 0 100%;
+    width: min(60vw, 280px);
+    margin: 0 auto;
+  }
+  .flowers {
+    gap: 2vw;
+  }
+  .flowers img {
+    height: 22vw;
+  }
+  .flowers:last-child {
+    margin-left: 2vw;
   }
 
   /* Coming soon */
